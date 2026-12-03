@@ -574,3 +574,31 @@ em.accent { font-style: italic; font-weight: 600; color: var(--orange); }
   .runs-table .c-pace { grid-column: 2; grid-row: 2; font-size: 12px; color: var(--ink-soft); }
   .runs-table .c-link { grid-column: 3; grid-row: 1 / span 2; text-align: center; }
 }
+
+/* ---------- health (iPhone app only) ---------- */
+.app-only { display: none !important; }
+body.in-app .app-only { display: grid !important; }
+body.in-app .tabs a { padding: 7px 4px; font-size: 14px; }
+body.in-app .tabs .tab-icon { padding: 7px 8px; }
+.health-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+.health-grid .hero-stat { grid-row: span 2; justify-content: flex-end; }
+.health-grid .hero-stat .stat-value { font-size: clamp(40px, 5vw, 60px); }
+.health-grid .c-plum { grid-column: span 2; }
+.live-card {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 6px;
+  background: var(--ink); color: var(--paper); border-radius: 20px; padding: 18px 22px; box-shadow: 6px 6px 0 var(--orange);
+}
+.live-heart { position: relative; width: 64px; height: 64px; flex: none; display: grid; place-items: center; font-size: 34px; color: var(--orange); border-radius: 50%; background: rgba(216, 87, 42, .15); }
+.live-card.fresh .live-heart { animation: beat 1s ease-in-out infinite; }
+.live-heart .pulse { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--orange); animation: ring 1.6s ease-out infinite; }
+.live-bpm { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; margin: 4px 0; }
+.live-bpm small { font-family: var(--mono); font-size: 14px; font-weight: 500; opacity: .75; }
+.live-card .stat-sub { opacity: .75; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 720px) {
+  .health-grid { grid-template-columns: 1fr 1fr; }
+  .health-grid .hero-stat { grid-column: span 2; grid-row: auto; }
+  .health-grid .c-plum { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .live-card.fresh .live-heart, .live-heart .pulse { animation: none; } }

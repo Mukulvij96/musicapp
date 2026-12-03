@@ -1,8 +1,8 @@
 // Playback. On a laptop the browser itself becomes a Spotify speaker (Web Playback SDK).
 // Phone browsers can't run the SDK, so there the app acts as a remote for the
 // Spotify app (Spotify Connect). Both paths use the same Web API commands.
-import { api } from './api.js?v=9';
-import { getToken } from './auth.js?v=9';
+import { api } from './api.js?v=10';
+import { getToken } from './auth.js?v=10';
 
 export const isMobile =
   /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||

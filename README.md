@@ -55,6 +55,10 @@ Strava's login needs a **client secret**, and a secret must never go in a public
 
 **Apple Workout app → Strava:** in the Strava iPhone app, go to **Settings → Applications, Services, and Devices → Health** and allow Strava to read workouts. Runs and workouts you record in the Workout app then show up in Vibe a minute or two after you finish. Live stats during a workout aren't possible: Apple only shares Health data with native iPhone apps, and Strava has no live-activity API.
 
+## iPhone app (optional)
+
+The `ios/` folder holds a small native iPhone app that shows this site full-screen and adds an **Apple Health** tab (workouts, daily activity, near-live heart rate). See [ios/README.md](ios/README.md) for how to build it on a Mac.
+
 ## 3. Run it on your laptop only
 
 You need any static file server. With Python, which most laptops already have, run this from the project folder:

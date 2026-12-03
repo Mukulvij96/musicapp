@@ -1,9 +1,10 @@
-import * as auth from './auth.js?v=9';
-import { api, playlistItems, entryTrack } from './api.js?v=9';
-import * as player from './player.js?v=9';
-import { icons } from './icons.js?v=9';
-import * as strava from './strava.js?v=9';
-import { renderRuns } from './runs.js?v=9';
+import * as auth from './auth.js?v=10';
+import { api, playlistItems, entryTrack } from './api.js?v=10';
+import * as player from './player.js?v=10';
+import { icons } from './icons.js?v=10';
+import * as strava from './strava.js?v=10';
+import { renderRuns } from './runs.js?v=10';
+import { renderHealth, inApp } from './health.js?v=10';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');
@@ -535,6 +536,7 @@ const routes = [
   [/^#\/playlist\/(\w+)$/, (live, m) => viewPlaylist(live, m[1])],
   [/^#\/album\/(\w+)$/, (live, m) => viewAlbum(live, m[1])],
   [/^#\/artist\/(\w+)$/, (live, m) => viewArtist(live, m[1])],
+  [/^#\/health$/, (live) => renderHealth(view, live, { esc, loading, errorBox, toast })],
   [/^#\/runs$/, (live) => renderRuns(view, live, { esc, loading, errorBox, toast })],
   [/^#\/settings$/, () => viewSettings()],
 ];
@@ -773,6 +775,7 @@ function bindView() {
 
 // ---------- start ----------
 async function init() {
+  if (inApp()) document.body.classList.add('in-app');
   renderShell();
   bindView();
   let loginError = '';

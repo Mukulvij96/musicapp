@@ -1,7 +1,7 @@
 // Strava connection. Strava's login needs a client secret, which can't live in a
 // public website, so the token exchange goes through a small helper you deploy
 // yourself (see strava-worker/worker.js). Everything else runs in the browser.
-import { redirectUri } from './auth.js?v=9';
+import { redirectUri } from './auth.js?v=10';
 
 const AUTH_URL = 'https://www.strava.com/oauth/authorize';
 const API = 'https://www.strava.com/api/v3';

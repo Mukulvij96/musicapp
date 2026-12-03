@@ -1,0 +1,41 @@
+# XcodeGen project spec for the Vibe iPhone app.
+# Generate the Xcode project with:  cd ios && xcodegen
+name: Vibe
+options:
+  bundleIdPrefix: com.mukulvij
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  Vibe:
+    type: application
+    platform: iOS
+    sources:
+      - path: Vibe
+    info:
+      path: Vibe/Info.plist
+      properties:
+        CFBundleDisplayName: Vibe
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Light
+        NSHealthShareUsageDescription: "Vibe shows your workouts, heart rate and daily activity from Apple Health."
+    entitlements:
+      path: Vibe/Vibe.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mukulvij.vibe
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
