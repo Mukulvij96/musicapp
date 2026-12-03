@@ -4,7 +4,7 @@ window.MELODECK_CONFIG = {
   clientId: '8020145a871b42fea67b5424179549b6',
   // Optional: Strava details, so the Runs tab works on every device without retyping.
   strava: {
-    clientId: '',
+    clientId: '303295',
     helperUrl: '',
   },
 };
