@@ -40,7 +40,7 @@ export function initSdk(onError) {
   if (isMobile) return;
   window.onSpotifyWebPlaybackSDKReady = () => {
     sdkPlayer = new window.Spotify.Player({
-      name: 'Melodeck (this browser)',
+      name: 'Vibe (this browser)',
       getOAuthToken: (cb) => getToken().then(cb).catch(() => {}),
       volume: 0.7,
     });

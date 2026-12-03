@@ -1,11 +1,11 @@
-# Melodeck
+# Vibe by Mukul
 
-A personal music player for your own Spotify account. It works on a laptop and on a phone, and you can add it to your phone's home screen like an app.
+A personal, retro record-player style music app for your own Spotify account. It works on a laptop and on a phone, and you can add it to your phone's home screen like an app.
 
-- **Home:** recently played, your top tracks and artists, your playlists
+- **Home:** “Your story” (your #1 artist, the song on repeat, your sound, your era, recent listening), plus recently spun, top tracks, artists and playlists
 - **Search:** songs, artists, albums and playlists
-- **Library:** playlists, Liked Songs, saved albums, followed artists
-- **Player:** play/pause, next/previous, seek, shuffle, repeat, volume, like, and choosing which device plays
+- **Crate (library):** playlists, Liked Songs, saved albums, followed artists
+- **Player:** a floating pill with a spinning record that opens into a turntable, with play/pause, next/previous, seek, shuffle, repeat, volume, like, and choosing which device plays
 - **Laptop:** the browser plays music itself
 - **Phone:** works as a remote for the Spotify app (phone browsers can't play Spotify audio directly)
 
@@ -37,7 +37,7 @@ This repo includes a workflow (`.github/workflows/pages.yml`) that publishes the
 2. Push to `main` (or re-run the "Deploy to GitHub Pages" workflow from the **Actions** tab).
 3. Open **https://mukulvij96.github.io/musicapp/** on your laptop or phone.
 
-**On your phone:** open the site in Safari (iPhone) or Chrome (Android), then use **Share → Add to Home Screen**. To play music, open the Spotify app once so the phone shows up as a device, then tap a song in Melodeck. If it asks where to play, pick your phone.
+**On your phone:** open the site in Safari (iPhone) or Chrome (Android), then use **Share → Add to Home Screen**. To play music, open the Spotify app once so the phone shows up as a device, then tap a song in Vibe. If it asks where to play, pick your phone.
 
 ## 3. Run it on your laptop only
 
@@ -52,9 +52,9 @@ Then open **http://127.0.0.1:5173/** (not `localhost`).
 ## Project layout
 
 ```
-index.html            page shell (sidebar, player bar, phone nav)
+index.html            page shell (top tabs, floating record player)
 config.js             optional Client ID
-css/style.css         all styles, phone layout at <= 820px
+css/style.css         retro vinyl theme, phone layout at <= 720px
 js/auth.js            Spotify login (PKCE) and token refresh
 js/api.js             Web API helper
 js/player.js          playback: in-browser player + Spotify Connect remote
@@ -69,7 +69,7 @@ manifest.webmanifest  "Add to Home Screen" support
 |---|---|
 | `INVALID_CLIENT: Invalid redirect URI` | The address in the browser must match a Redirect URI in your Spotify app exactly, including the trailing `/`. |
 | "Playing in the browser needs Spotify Premium" | Browser playback is Premium-only. |
-| Nothing plays on the phone | Open the Spotify app, play any song for a second, then tap **Devices → Refresh** in Melodeck. |
+| Nothing plays on the phone | Open the Spotify app, play any song for a second, then tap **Devices → Refresh** in Vibe. |
 | Some playlists show an error | Spotify limits what new developer apps can read (for example some Spotify-made playlists). Your own playlists work. |
 
-Melodeck is a personal project. It isn't affiliated with Spotify, and music and artwork are provided by the Spotify Web API.
+Vibe is a personal project. It isn't affiliated with Spotify, and music and artwork are provided by the Spotify Web API.

@@ -3,78 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0b12">
+  <meta name="theme-color" content="#f4ead8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Melodeck">
-  <title>Melodeck</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vibe">
+  <title>Vibe by Mukul</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="config.js"></script>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="#/" data-icon="logo"><span>Melodeck</span></a>
-      <nav class="side-nav">
-        <a href="#/" data-nav="home" data-icon="home"><span>Home</span></a>
-        <a href="#/search" data-nav="search" data-icon="search"><span>Search</span></a>
-        <a href="#/library" data-nav="library" data-icon="library"><span>Your Library</span></a>
-        <a href="#/settings" data-nav="settings" data-icon="settings"><span>Settings</span></a>
+    <header class="topbar">
+      <a class="brand" href="#/"><span class="brand-disc" data-icon="logo"></span><span class="brand-name">Vibe <em>by Mukul</em></span></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/search" data-nav="search">Search</a>
+        <a href="#/library" data-nav="library">Crate</a>
+        <a href="#/settings" data-nav="settings" class="tab-icon" aria-label="Settings" data-icon="settings"></a>
       </nav>
-      <div class="side-label">Playlists</div>
-      <div class="side-playlists" id="side-playlists"></div>
-    </aside>
+    </header>
 
     <main class="main" id="main">
       <div id="view"></div>
     </main>
+  </div>
 
-    <footer class="player idle" id="player">
-      <button class="icon-btn np-close" id="np-close" aria-label="Close player" data-icon="chevronDown"></button>
-      <div class="np" id="np">
-        <img class="np-art ph" id="np-art" alt="">
-        <div class="np-row">
-          <div class="np-meta">
-            <div class="np-title" id="np-title">Nothing playing</div>
-            <div class="np-artist" id="np-artist"></div>
-          </div>
-          <button class="icon-btn like" id="btn-like" aria-label="Save to Liked Songs" data-icon="heart" hidden></button>
-        </div>
-        <button class="mini-play" id="btn-play-mini" aria-label="Play"></button>
+  <div class="player idle" id="player">
+    <button class="icon-btn np-close" id="np-close" aria-label="Close player" data-icon="chevronDown"></button>
+    <div class="np" id="np" title="Open player">
+      <div class="turntable">
+        <div class="vinyl"><img class="np-art ph" id="np-art" alt=""></div>
+        <div class="tonearm"></div>
       </div>
-      <div class="controls">
-        <div class="buttons">
-          <button class="icon-btn" id="btn-shuffle" aria-label="Shuffle" data-icon="shuffle"></button>
-          <button class="icon-btn" id="btn-prev" aria-label="Previous" data-icon="prev"></button>
-          <button class="play-btn" id="btn-play" aria-label="Play"></button>
-          <button class="icon-btn" id="btn-next" aria-label="Next" data-icon="next"></button>
-          <button class="icon-btn" id="btn-repeat" aria-label="Repeat" data-icon="repeat"></button>
+      <div class="np-row">
+        <div class="np-meta">
+          <div class="np-title" id="np-title">Nothing on the turntable</div>
+          <div class="np-artist" id="np-artist"></div>
         </div>
-        <div class="progress">
-          <span id="t-cur">0:00</span>
-          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
-          <span id="t-dur">0:00</span>
-        </div>
+        <button class="icon-btn like" id="btn-like" aria-label="Save to Liked Songs" data-icon="heart" hidden></button>
       </div>
-      <div class="extras">
-        <button class="device-label" id="device-label" hidden></button>
-        <button class="icon-btn" id="btn-devices" aria-label="Devices" data-icon="devices"></button>
-        <span class="vol-icon" data-icon="volume"></span>
-        <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume">
+      <button class="mini-play" id="btn-play-mini" aria-label="Play"></button>
+    </div>
+    <div class="controls">
+      <div class="progress">
+        <span id="t-cur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="t-dur">0:00</span>
       </div>
-      <div class="mini-progress"><div id="mini-bar"></div></div>
-    </footer>
-
-    <nav class="bottom-nav">
-      <a href="#/" data-nav="home" data-icon="home"><span>Home</span></a>
-      <a href="#/search" data-nav="search" data-icon="search"><span>Search</span></a>
-      <a href="#/library" data-nav="library" data-icon="library"><span>Library</span></a>
-      <a href="#/settings" data-nav="settings" data-icon="settings"><span>Settings</span></a>
-    </nav>
+      <div class="buttons">
+        <button class="icon-btn" id="btn-shuffle" aria-label="Shuffle" data-icon="shuffle"></button>
+        <button class="icon-btn" id="btn-prev" aria-label="Previous" data-icon="prev"></button>
+        <button class="play-btn" id="btn-play" aria-label="Play"></button>
+        <button class="icon-btn" id="btn-next" aria-label="Next" data-icon="next"></button>
+        <button class="icon-btn" id="btn-repeat" aria-label="Repeat" data-icon="repeat"></button>
+      </div>
+    </div>
+    <div class="extras">
+      <button class="device-label" id="device-label" hidden></button>
+      <button class="icon-btn" id="btn-devices" aria-label="Devices" data-icon="devices"></button>
+      <span class="vol-icon" data-icon="volume"></span>
+      <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+    <div class="mini-progress"><div id="mini-bar"></div></div>
   </div>
 
   <div class="sheet-backdrop" id="device-sheet" hidden>

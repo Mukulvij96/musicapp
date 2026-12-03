@@ -2,8 +2,6 @@ const stroke = (inner) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const fill = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 
-let logoCount = 0;
-
 export const icons = {
   home: stroke('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>'),
   search: stroke('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
@@ -25,7 +23,6 @@ export const icons = {
   chevronDown: stroke('<path d="m6 9 6 6 6-6"/>'),
   music: stroke('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
   get logo() {
-    const id = `lg${++logoCount}`;
-    return `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#${id})"/><path d="M8 20v-8M12 23V9M16 20v-8M20 25V7M24 19v-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1c1613"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#3a2e26" stroke-width="1"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#3a2e26" stroke-width="1"/><path d="M8 14a14 14 0 0 1 8-6.4" stroke="#6b5a4c" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="20" cy="20" r="7.5" fill="#d8572a"/><circle cx="20" cy="20" r="1.6" fill="#f4ead8"/></svg>`;
   },
 };

@@ -112,7 +112,7 @@ function section(title, body, { href, cls = 'shelf' } = {}) {
 
 function hero({ image, kicker, title, meta, round = false, playUri, playLabel = 'Play' }) {
   return `<header class="hero">
-    ${art(image, `hero-art${round ? ' round' : ''}`)}
+    <div class="hero-sleeve${round ? ' round' : ''}">${art(image, `hero-art${round ? ' round' : ''}`)}</div>
     <div class="hero-text">
       <div class="kicker">${esc(kicker)}</div>
       <h1>${esc(title)}</h1>
@@ -130,14 +130,88 @@ const playUris = (tracks, i) => {
 };
 const playInContext = (contextUri) => (tracks, i) => player.play({ context_uri: contextUri, offset: { uri: tracks[i].uri } });
 
+// ---------- "Your story" ----------
+async function storyCard(topTracksP, topArtistsP, recentP) {
+  const [tt, ta, rp] = await Promise.all([topTracksP, topArtistsP, recentP].map((p) => p.catch(() => null)));
+  const tracks = tt?.items || [];
+  const artists = ta?.items || [];
+  const plays = rp?.items || [];
+  if (!tracks.length && !artists.length && !plays.length) return '';
+
+  const stats = [];
+  const topSong = tracks[0];
+  if (topSong) {
+    stats.push(`<div class="stat c-mustard wide-m"><div class="stat-label">On repeat</div>
+      <div class="stat-song" data-play-track="${esc(topSong.uri)}" role="button" tabindex="0" title="Play">
+        ${art(imgUrl(topSong.album?.images, 'sm'), '')}
+        <div style="min-width:0"><div class="stat-value" style="font-size:20px">${esc(topSong.name)}</div>
+        <div class="stat-sub">${esc(topSong.artists?.map((a) => a.name).join(', '))}</div></div>
+      </div></div>`);
+  }
+  const genreCount = {};
+  artists.forEach((a, i) => (a.genres || []).forEach((g) => (genreCount[g] = (genreCount[g] || 0) + (artists.length - i))));
+  const genres = Object.entries(genreCount).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => g);
+  if (genres.length) {
+    stats.push(`<div class="stat c-teal"><div class="stat-label">Your sound</div>
+      <div class="genre-pills">${genres.map((g) => `<span>${esc(g)}</span>`).join('')}</div></div>`);
+  }
+  const years = tracks.map((t) => parseInt(t.album?.release_date, 10)).filter((y) => y > 1900);
+  if (years.length) {
+    const decades = {};
+    years.forEach((y) => (decades[Math.floor(y / 10) * 10] = (decades[Math.floor(y / 10) * 10] || 0) + 1));
+    const [decade, n] = Object.entries(decades).sort((a, b) => b[1] - a[1])[0];
+    stats.push(`<div class="stat c-paper"><div class="stat-label">Your era</div>
+      <div class="stat-value">The ${String(decade).slice(2)}s</div>
+      <div class="stat-sub">${n} of your top ${years.length} songs</div></div>`);
+  }
+  if (plays.length) {
+    const ms = plays.reduce((s, p) => s + (p.track?.duration_ms || 0), 0);
+    stats.push(`<div class="stat c-plum"><div class="stat-label">Recent listening</div>
+      <div class="stat-value">${fmtLong(ms)}</div>
+      <div class="stat-sub">across your last ${plays.length} plays</div></div>`);
+  }
+  const uniqueArtists = new Set(tracks.flatMap((t) => (t.artists || []).map((a) => a.id))).size;
+  if (tracks.length && stats.length < 4) {
+    stats.push(`<div class="stat c-paper"><div class="stat-label">Variety</div>
+      <div class="stat-value">${uniqueArtists} artists</div>
+      <div class="stat-sub">in your top ${tracks.length} songs</div></div>`);
+  }
+
+  const topArtist = artists[0];
+  const heroStat = topArtist
+    ? `<a class="stat hero-stat" href="#/artist/${topArtist.id}">
+        <div class="stat-label">Your #1 artist</div>
+        ${art(imgUrl(topArtist.images), 'artist-photo')}
+        <div><div class="stat-value">${esc(topArtist.name)}</div><div class="stat-sub">Most played in the last 4 weeks</div></div>
+      </a>`
+    : '';
+
+  return `<section class="story">
+    <div class="story-head"><h2>Your story, lately</h2><span class="stamp">Last 4 weeks</span></div>
+    <div class="story-grid">${heroStat}${stats.slice(0, 4).join('')}</div>
+    <p class="story-note">From your Spotify history. “Recent listening” counts the songs in your recent plays, not every minute you’ve listened.</p>
+  </section>`;
+}
+
 // ---------- views ----------
 async function viewHome(live) {
   const h = new Date().getHours();
   const greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const first = me?.display_name ? esc(me.display_name.split(' ')[0]) : '';
+  const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
   view.innerHTML = `<div class="page">
-    <h1 class="greeting">${greet}${me?.display_name ? `, ${esc(me.display_name.split(' ')[0])}` : ''}</h1>
-    <div id="h-recent">${loading()}</div><div id="h-top"></div><div id="h-artists"></div><div id="h-playlists"></div>
+    <div class="home-head">
+      <div class="home-kicker">${esc(today)}</div>
+      <h1 class="greeting">${greet}${first ? `, <em>${first}</em>` : ''}.</h1>
+    </div>
+    <div id="h-story">${loading()}</div>
+    <div id="h-recent"></div><div id="h-top"></div><div id="h-artists"></div><div id="h-playlists"></div>
   </div>`;
+  // Fetched once and shared between "Your story" and the sections below.
+  const topTracksP = api('/me/top/tracks', { query: { limit: 20, time_range: 'short_term' } });
+  const topArtistsP = api('/me/top/artists', { query: { limit: 12, time_range: 'short_term' } });
+  const recentP = api('/me/player/recently-played', { query: { limit: 50 } });
+  [topTracksP, topArtistsP, recentP].forEach((p) => p.catch(() => {}));
 
   const fill = async (id, fn) => {
     try {
@@ -150,8 +224,9 @@ async function viewHome(live) {
   };
 
   await Promise.all([
+    fill('h-story', () => storyCard(topTracksP, topArtistsP, recentP)),
     fill('h-recent', async () => {
-      const r = await api('/me/player/recently-played', { query: { limit: 30 } });
+      const r = await recentP;
       const seen = new Set();
       const tracks = (r?.items || []).map((x) => x.track).filter((t) => t && !seen.has(t.id) && seen.add(t.id));
       if (!tracks.length) return '';
@@ -164,26 +239,26 @@ async function viewHome(live) {
           </div>`,
         )
         .join('');
-      return section('Recently played', `<div class="tracklist tiles" data-list="recent">${tiles}</div>`, { cls: '' });
+      return section('Recently spun', `<div class="tracklist tiles" data-list="recent">${tiles}</div>`, { cls: '' });
     }),
     fill('h-top', async () => {
-      const r = await api('/me/top/tracks', { query: { limit: 10, time_range: 'short_term' } });
+      const r = await topTracksP;
       if (!r?.items?.length) return '';
-      return section('Your top tracks lately', tracklist('top', r.items, playUris), { cls: '' });
+      return section('On repeat', tracklist('top', r.items.slice(0, 10), playUris), { cls: '' });
     }),
     fill('h-artists', async () => {
-      const r = await api('/me/top/artists', { query: { limit: 12, time_range: 'medium_term' } });
+      const r = await topArtistsP;
       if (!r?.items?.length) return '';
-      return section('Your top artists', r.items.map(artistCard).join(''));
+      return section('Your artists', r.items.map(artistCard).join(''));
     }),
     fill('h-playlists', async () => {
       const r = await api('/me/playlists', { query: { limit: 20 } });
       const items = (r?.items || []).filter(Boolean);
       if (!items.length) return '';
-      return section('Your playlists', items.map(playlistCard).join(''), { href: '#/library' });
+      return section('Your crates', items.map(playlistCard).join(''), { href: '#/library' });
     }),
   ]);
-  if (live() && !view.querySelector('.section')) {
+  if (live() && !view.querySelector('.section, .story')) {
     $('#h-recent').innerHTML =
       '<div class="empty">Nothing here yet. Play something on Spotify, or use Search to find music.</div>';
   }
@@ -238,7 +313,7 @@ async function viewLibrary(live, tab = 'playlists') {
     ['artists', 'Artists'],
   ];
   view.innerHTML = `<div class="page">
-    <h1>Your Library</h1>
+    <h1>Your crate</h1>
     <div class="chips">${tabs.map(([k, l]) => `<a class="chip${k === tab ? ' active' : ''}" href="#/library/${k}">${l}</a>`).join('')}</div>
     <div id="lib">${loading()}</div>
   </div>`;
@@ -385,7 +460,7 @@ async function viewSettings() {
       <p class="muted">${
         player.isMobile
           ? 'On a phone, this app works as a remote control for the Spotify app. Open Spotify once, then choose it under Devices.'
-          : 'On a laptop, this browser can play music itself. It shows up as “Melodeck (this browser)” under Devices.'
+          : 'On a laptop, this browser can play music itself. It shows up as “Vibe (this browser)” under Devices.'
       }</p>
       <button class="btn" id="s-devices">${icons.devices} Choose device</button>
     </div>
@@ -408,9 +483,9 @@ function viewSetup(error) {
   document.body.classList.remove('authed');
   const uri = auth.redirectUri();
   view.innerHTML = `<div class="setup">
-    <div class="setup-logo">${icons.logo}<span>Melodeck</span></div>
-    <h1>Your Spotify, your own player.</h1>
-    <p class="muted">Melodeck connects to your Spotify account. Set it up once, in about two minutes.</p>
+    <div class="setup-logo">${icons.logo}<span>Vibe <em>by Mukul</em></span></div>
+    <h1>Drop the needle on your own music.</h1>
+    <p class="muted">Vibe plays from your Spotify account. Set it up once, in about two minutes.</p>
     ${error ? `<div class="error-box">${esc(error)}</div>` : ''}
     <ol class="steps">
       <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> and log in.</li>
@@ -485,8 +560,9 @@ function renderPlayer(s) {
   const p = $('#player');
   const t = s.item;
   p.classList.toggle('idle', !t);
-  $('#np-title').textContent = t?.name || 'Nothing playing';
-  $('#np-artist').innerHTML = t ? artistLinks(t.artists || (t.show ? [{ id: '', name: t.show.name }] : [])) : 'Pick a song to start';
+  p.classList.toggle('playing', !!s.isPlaying);
+  $('#np-title').textContent = t?.name || 'Nothing on the turntable';
+  $('#np-artist').innerHTML = t ? artistLinks(t.artists || (t.show ? [{ id: '', name: t.show.name }] : [])) : 'Pick a record to spin';
   const cover = imgUrl(t?.album?.images || t?.images, 'lg');
   const artEl = $('#np-art');
   if (cover) {
@@ -569,12 +645,15 @@ function bindPlayer() {
   });
   vol.addEventListener('change', () => (volDragging = false));
 
-  // Phone: tap the mini player to open the full-screen player.
+  // Tap the player pill to open the turntable; close with the arrow or Escape.
   $('#np').addEventListener('click', (e) => {
     if (e.target.closest('a, button')) return;
-    if (window.matchMedia('(max-width: 820px)').matches) $('#player').classList.add('expanded');
+    $('#player').classList.add('expanded');
   });
   $('#np-close').onclick = () => $('#player').classList.remove('expanded');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') $('#player').classList.remove('expanded');
+  });
 }
 
 // ---------- devices ----------
@@ -588,7 +667,7 @@ async function openDevices(pendingBody) {
     const { devices = [] } = (await api('/me/player/devices')) || {};
     const localId = player.getLocalDeviceId();
     if (localId && !devices.some((d) => d.id === localId)) {
-      devices.unshift({ id: localId, name: 'Melodeck (this browser)', type: 'Computer', is_active: false });
+      devices.unshift({ id: localId, name: 'Vibe (this browser)', type: 'Computer', is_active: false });
     }
     if (!devices.length) {
       list.innerHTML = `<div class="empty small">No devices found.</div>`;
@@ -626,6 +705,11 @@ function closeDevices() {
 // ---------- events ----------
 function bindView() {
   view.addEventListener('click', (e) => {
+    const single = e.target.closest('[data-play-track]');
+    if (single) {
+      safe(player.play({ uris: [single.dataset.playTrack] }));
+      return;
+    }
     const likedBtn = e.target.closest('[data-play-liked]');
     if (likedBtn) {
       e.preventDefault();
@@ -668,20 +752,6 @@ function bindView() {
   });
 }
 
-async function loadSidebar() {
-  try {
-    const r = await api('/me/playlists', { query: { limit: 50 } });
-    $('#side-playlists').innerHTML =
-      `<a href="#/liked" class="side-pl">${icons.heart}<span>Liked Songs</span></a>` +
-      (r.items || [])
-        .filter(Boolean)
-        .map((p) => `<a href="#/playlist/${p.id}" class="side-pl">${art(imgUrl(p.images, 'sm'), 'side-art')}<span>${esc(p.name)}</span></a>`)
-        .join('');
-  } catch {
-    /* sidebar is optional */
-  }
-}
-
 // ---------- start ----------
 async function init() {
   renderShell();
@@ -714,7 +784,6 @@ async function init() {
   player.startPolling();
   renderPlayer(player.state);
   requestAnimationFrame(tick);
-  loadSidebar();
   window.addEventListener('hashchange', route);
   route();
 }
