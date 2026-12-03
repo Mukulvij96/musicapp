@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Melodeck">
+  <title>Melodeck</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/" data-icon="logo"><span>Melodeck</span></a>
+      <nav class="side-nav">
+        <a href="#/" data-nav="home" data-icon="home"><span>Home</span></a>
+        <a href="#/search" data-nav="search" data-icon="search"><span>Search</span></a>
+        <a href="#/library" data-nav="library" data-icon="library"><span>Your Library</span></a>
+        <a href="#/settings" data-nav="settings" data-icon="settings"><span>Settings</span></a>
+      </nav>
+      <div class="side-label">Playlists</div>
+      <div class="side-playlists" id="side-playlists"></div>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="view"></div>
+    </main>
+
+    <footer class="player idle" id="player">
+      <button class="icon-btn np-close" id="np-close" aria-label="Close player" data-icon="chevronDown"></button>
+      <div class="np" id="np">
+        <img class="np-art ph" id="np-art" alt="">
+        <div class="np-row">
+          <div class="np-meta">
+            <div class="np-title" id="np-title">Nothing playing</div>
+            <div class="np-artist" id="np-artist"></div>
+          </div>
+          <button class="icon-btn like" id="btn-like" aria-label="Save to Liked Songs" data-icon="heart" hidden></button>
+        </div>
+        <button class="mini-play" id="btn-play-mini" aria-label="Play"></button>
+      </div>
+      <div class="controls">
+        <div class="buttons">
+          <button class="icon-btn" id="btn-shuffle" aria-label="Shuffle" data-icon="shuffle"></button>
+          <button class="icon-btn" id="btn-prev" aria-label="Previous" data-icon="prev"></button>
+          <button class="play-btn" id="btn-play" aria-label="Play"></button>
+          <button class="icon-btn" id="btn-next" aria-label="Next" data-icon="next"></button>
+          <button class="icon-btn" id="btn-repeat" aria-label="Repeat" data-icon="repeat"></button>
+        </div>
+        <div class="progress">
+          <span id="t-cur">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="t-dur">0:00</span>
+        </div>
+      </div>
+      <div class="extras">
+        <button class="device-label" id="device-label" hidden></button>
+        <button class="icon-btn" id="btn-devices" aria-label="Devices" data-icon="devices"></button>
+        <span class="vol-icon" data-icon="volume"></span>
+        <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+      <div class="mini-progress"><div id="mini-bar"></div></div>
+    </footer>
+
+    <nav class="bottom-nav">
+      <a href="#/" data-nav="home" data-icon="home"><span>Home</span></a>
+      <a href="#/search" data-nav="search" data-icon="search"><span>Search</span></a>
+      <a href="#/library" data-nav="library" data-icon="library"><span>Library</span></a>
+      <a href="#/settings" data-nav="settings" data-icon="settings"><span>Settings</span></a>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="device-sheet" hidden>
+    <div class="sheet" role="dialog" aria-label="Choose a device">
+      <div class="sheet-head">
+        <h3>Play on</h3>
+        <div>
+          <button class="btn small ghost" id="device-refresh">Refresh</button>
+          <button class="btn small ghost" id="device-close">Close</button>
+        </div>
+      </div>
+      <div id="device-list"></div>
+      <p class="fineprint">Don’t see your phone or speaker? Open the Spotify app on it and play any song for a moment, then tap Refresh.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
