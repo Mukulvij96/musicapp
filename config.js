@@ -5,6 +5,6 @@ window.MELODECK_CONFIG = {
   // Optional: Strava details, so the Runs tab works on every device without retyping.
   strava: {
     clientId: '303295',
-    helperUrl: '',
+    helperUrl: 'https://vibe-strave.er-mukulvij96.workers.dev',
   },
 };

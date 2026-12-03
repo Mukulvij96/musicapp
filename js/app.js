@@ -1,9 +1,9 @@
-import * as auth from './auth.js?v=8';
-import { api, playlistItems, entryTrack } from './api.js?v=8';
-import * as player from './player.js?v=8';
-import { icons } from './icons.js?v=8';
-import * as strava from './strava.js?v=8';
-import { renderRuns } from './runs.js?v=8';
+import * as auth from './auth.js?v=9';
+import { api, playlistItems, entryTrack } from './api.js?v=9';
+import * as player from './player.js?v=9';
+import { icons } from './icons.js?v=9';
+import * as strava from './strava.js?v=9';
+import { renderRuns } from './runs.js?v=9';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');

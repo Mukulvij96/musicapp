@@ -1,4 +1,4 @@
-import { getToken } from './auth.js?v=8';
+import { getToken } from './auth.js?v=9';
 
 const BASE = 'https://api.spotify.com/v1';
 

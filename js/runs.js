@@ -1,5 +1,5 @@
 // The "Runs" tab: Strava totals, a 12-week distance chart and an activity table.
-import * as strava from './strava.js?v=8';
+import * as strava from './strava.js?v=9';
 
 const RUN_TYPES = new Set(['Run', 'TrailRun', 'VirtualRun']);
 const WEEKS = 12;
