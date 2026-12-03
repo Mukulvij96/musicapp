@@ -1,7 +1,7 @@
-import * as auth from './auth.js';
-import { api, playlistItems, entryTrack } from './api.js';
-import * as player from './player.js';
-import { icons } from './icons.js';
+import * as auth from './auth.js?v=4';
+import { api, playlistItems, entryTrack } from './api.js?v=4';
+import * as player from './player.js?v=4';
+import { icons } from './icons.js?v=4';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');
