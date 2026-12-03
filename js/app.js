@@ -1,7 +1,9 @@
-import * as auth from './auth.js?v=4';
-import { api, playlistItems, entryTrack } from './api.js?v=4';
-import * as player from './player.js?v=4';
-import { icons } from './icons.js?v=4';
+import * as auth from './auth.js?v=7';
+import { api, playlistItems, entryTrack } from './api.js?v=7';
+import * as player from './player.js?v=7';
+import { icons } from './icons.js?v=7';
+import * as strava from './strava.js?v=7';
+import { renderRuns } from './runs.js?v=7';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');
@@ -465,6 +467,15 @@ async function viewSettings() {
       <button class="btn" id="s-devices">${icons.devices} Choose device</button>
     </div>
     <div class="panel">
+      <h3>Strava</h3>
+      ${
+        strava.isConnected()
+          ? `<p class="muted">Connected${strava.athlete()?.firstname ? ` as ${esc(strava.athlete().firstname)} ${esc(strava.athlete().lastname || '')}` : ''}.</p>
+             <button class="btn ghost" id="s-strava-off">Disconnect Strava</button>`
+          : `<p class="muted">Not connected. Open the Runs tab to set it up.</p><a class="btn" href="#/runs">Go to Runs</a>`
+      }
+    </div>
+    <div class="panel">
       <h3>App connection</h3>
       <p class="muted">Client ID: <code>${esc(auth.getClientId())}</code></p>
       <p class="muted">Redirect URI: <code>${esc(auth.redirectUri())}</code></p>
@@ -472,6 +483,13 @@ async function viewSettings() {
     </div>
   </div>`;
   $('#s-devices').onclick = () => openDevices(null);
+  const off = $('#s-strava-off');
+  if (off)
+    off.onclick = () => {
+      strava.disconnect();
+      toast('Strava disconnected');
+      viewSettings();
+    };
   $('#s-logout').onclick = () => {
     auth.logout();
     location.hash = '';
@@ -517,6 +535,7 @@ const routes = [
   [/^#\/playlist\/(\w+)$/, (live, m) => viewPlaylist(live, m[1])],
   [/^#\/album\/(\w+)$/, (live, m) => viewAlbum(live, m[1])],
   [/^#\/artist\/(\w+)$/, (live, m) => viewArtist(live, m[1])],
+  [/^#\/runs$/, (live) => renderRuns(view, live, { esc, loading, errorBox, toast })],
   [/^#\/settings$/, () => viewSettings()],
 ];
 
@@ -757,6 +776,14 @@ async function init() {
   renderShell();
   bindView();
   let loginError = '';
+  let stravaError = '';
+  if (strava.isCallback()) {
+    try {
+      await strava.handleCallback();
+    } catch (e) {
+      stravaError = e.message;
+    }
+  }
   try {
     await auth.handleCallback();
   } catch (e) {
@@ -786,6 +813,7 @@ async function init() {
   requestAnimationFrame(tick);
   window.addEventListener('hashchange', route);
   route();
+  if (stravaError) toast(stravaError);
 }
 
 init();
